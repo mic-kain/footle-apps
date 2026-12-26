@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://apps.footle.com.au/sitemap.xml
-Disallow: /preview/
+Sitemap: https://www.footle.com.au/sitemap.xml

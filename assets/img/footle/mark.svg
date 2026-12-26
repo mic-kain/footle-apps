@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Footle">
+  <rect width="128" height="128" rx="30" fill="#15121a"/>
+  <path d="M43 31h53v20H65v15h25v19H65v20H43z" fill="#12a5b8" transform="translate(5 5)"/>
+  <path d="M43 31h53v20H65v15h25v19H65v20H43z" fill="#f59b1e"/>
+  <circle cx="96" cy="95" r="10" fill="#e5178b"/>
+</svg>

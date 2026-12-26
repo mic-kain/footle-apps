@@ -32,7 +32,19 @@ a{color:inherit}
 .splash::after{width:50vw;height:50vw;right:-18vw;bottom:-24vw;background:radial-gradient(circle,rgba(229,23,139,.26),transparent 65%)}
 .splash .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(26px,5vw,64px);align-items:center}
 @media (max-width:800px){.splash .wrap{grid-template-columns:1fr}}
-.poster{border:5px solid var(--ink);border-radius:26px;box-shadow:10px 10px 0 var(--ink);transform:rotate(-1.5deg);background:#fff}
+.stack{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+.pin{position:absolute;border:5px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;background:#fff}
+.pin b{font:400 1.25rem/1.05 var(--marker)}
+.seedpin{left:0;top:4%;width:46%;aspect-ratio:3/4;transform:rotate(-7deg);background:linear-gradient(160deg,#bfe6ff,#e9f7c9 55%,#8fcf5a);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:9% 10px 0;text-align:center}
+.seedpin svg{width:52%}.seedpin b{color:#235c1c}
+.rippin-pin{right:0;top:0;width:50%;aspect-ratio:3/4;transform:rotate(6deg);background:radial-gradient(circle at 50% 35%,#5a1010,#0a0606 75%)}
+.rippin-pin img{position:absolute;left:8%;bottom:0;width:84%}
+.rippin-pin b{position:absolute;left:12px;top:10px;font-family:"Metal Mania",var(--marker);font-size:1.5rem;color:#f0b428}
+.skypin{left:6%;right:6%;bottom:2%;aspect-ratio:16/9;transform:rotate(-2deg);background:#120b1f}
+.skypin>img{width:100%;height:100%;object-fit:cover}
+.skypin span{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:10px;background:rgba(21,18,26,.82);color:#fff;border-radius:16px;padding:6px 14px 6px 6px}
+.skypin span img{width:44px;height:44px;border-radius:11px}
+@media (max-width:420px){.pin{border-width:4px;box-shadow:5px 5px 0 var(--ink)}.pin b{font-size:1rem}.rippin-pin b{font-size:1.15rem}}
 .splash h1{font:400 clamp(2.4rem,6.2vw,4.4rem)/1.02 var(--marker);margin:0 0 .3em}
 .splash h1 span{display:block}
 .splash h1 .a{color:var(--pink)}.splash h1 .b{color:var(--teal)}

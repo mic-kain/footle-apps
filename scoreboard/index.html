@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scoreboard — Sky Ledges</title>
+<meta name="description" content="The best Sky Ledges scores in the world: top players in Chill, Thrill and Panic, this week's best and who has fallen furthest.">
+<link rel="canonical" href="https://apps.footle.com.au/scoreboard/">
+<meta name="apple-itunes-app" content="app-id=6819141808">
+<meta name="theme-color" content="#120b1f">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.board{padding:10px 0 80px}
+.board .wrap{max-width:820px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tabs button{font:700 .92rem var(--display);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 16px;cursor:pointer}
+.tabs button:hover{border-color:var(--gold)}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--ember),#d23d6e);border-color:transparent;color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.blurb{color:var(--ink-soft);margin:0 0 16px;min-height:1.6em}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rows li{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px 12px 12px}
+.rank{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:800 1.05rem var(--display);background:rgba(255,255,255,.08);font-variant-numeric:tabular-nums}
+.rows li:nth-child(1) .rank{background:linear-gradient(135deg,#ffd76a,#f0a020);color:#3a2400}
+.rows li:nth-child(2) .rank{background:linear-gradient(135deg,#eef1f6,#aab3c2);color:#222a36}
+.rows li:nth-child(3) .rank{background:linear-gradient(135deg,#f0b184,#b8693a);color:#35170a}
+.who{min-width:0}
+.who b{display:block;font:700 1.05rem var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who small{color:var(--ink-mute);font-size:.85rem}
+.pts{text-align:right;font:800 1.35rem var(--display);color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
+.pts small{display:block;font:600 .72rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.state{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:28px 22px;text-align:center;color:var(--ink-soft)}
+.state b{display:block;font:700 1.15rem var(--display);color:var(--ink);margin-bottom:6px}
+.foot{margin-top:22px;color:var(--ink-mute);font-size:.88rem}
+/* Embedded in another page (footle.com.au): just the board. */
+.embed .nav,.embed .page-head,.embed footer{display:none}
+.embed .board{padding:16px 0 24px}
+.embed .board .wrap{padding:0 14px}
+@media (max-width:480px){.rows li{grid-template-columns:40px 1fr auto;gap:10px;padding:10px 12px 10px 10px}.rank{width:40px;height:40px}.pts{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/img/icon-512.png" alt="" width="34" height="34">Sky Ledges</a>
+    <ul><li><a href="/">The game</a></li><li><a href="https://apps.apple.com/app/id6819141808">Get it free</a></li></ul>
+  </div>
+</header>
+<main>
+<div class="page-head"><div class="wrap" style="max-width:820px"><p class="eyebrow">Sky Ledges</p><h1>Scoreboard</h1><p class="lede">The best runs in the world. Sign in to Game Center in the game and your best score appears here.</p></div></div>
+<section class="board" aria-label="Scoreboard"><div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Boards">
+    <button role="tab" data-board="overall" aria-selected="true">All-time</button>
+    <button role="tab" data-board="chill" aria-selected="false">Chill</button>
+    <button role="tab" data-board="thrill" aria-selected="false">Thrill</button>
+    <button role="tab" data-board="panic" aria-selected="false">Panic</button>
+    <button role="tab" data-board="week" aria-selected="false">This week</button>
+    <button role="tab" data-board="furthest" aria-selected="false">Furthest</button>
+  </div>
+  <p class="blurb" id="blurb"></p>
+  <div id="out" role="tabpanel" aria-live="polite"></div>
+  <p class="foot" id="foot"></p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Footle · Michael Kain, Australia</span><nav aria-label="Footer"><a href="/">Sky Ledges</a><a href="/#support">Support</a><a href="/privacy-policy/">Privacy policy</a></nav></div></footer>
+
+<script>
+(function(){
+  // The game copies each player's best to its public CloudKit database (WebScoreboard.swift in
+  // the game repo); this page reads it. The token is a read-only CloudKit API token: it is meant
+  // to be public. Until it is filled in, the page says the scoreboard is on its way.
+  var CONFIG = {
+    container: 'iCloud.com.michaelskain.falling',
+    environment: 'production',
+    apiToken: '',
+    recordType: 'Score',
+    allTime: 'all',
+    rows: 25,
+    refreshSeconds: 120
+  };
+  var WORLDS = ['Sky Islands','Outer Space','The Deep','Frozen Crevasse','Sunset Canyon','The Wishing Well',
+                'Midnight City','Emerald Gorge','Lava Core','Candy Clouds','Clockwork Tower','Pirate Cove'];
+  var MODES = {chill:'Chill', thrill:'Thrill', panic:'Panic'};
+  var params = new URLSearchParams(location.search);
+  if (params.get('embed') === '1') document.body.classList.add('embed');
+  if (params.get('env') === 'development') CONFIG.environment = 'development';
+  var demo = params.get('demo') === '1';
+
+  // ISO 8601 week in UTC, the same key the game writes ("2026-W52").
+  function weekKey(d){
+    var t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+    var day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    var year = t.getUTCFullYear();
+    var week = Math.ceil(((t - Date.UTC(year, 0, 1)) / 864e5 + 1) / 7);
+    return year + '-W' + String(week).padStart(2, '0');
+  }
+  window.skyLedgesWeekKey = weekKey;
+
+  var BOARDS = {
+    overall:  {blurb:'The highest scores ever, across all three modes.', period:function(){return CONFIG.allTime;}, sort:['points'], detail:'mode'},
+    chill:    {blurb:'Best scores in Chill, the gentlest mode.', period:function(){return CONFIG.allTime;}, mode:'chill', sort:['points'], detail:'level'},
+    thrill:   {blurb:'Best scores in Thrill, the game as it was made.', period:function(){return CONFIG.allTime;}, mode:'thrill', sort:['points'], detail:'level'},
+    panic:    {blurb:'Best scores in Panic. Good luck.', period:function(){return CONFIG.allTime;}, mode:'panic', sort:['points'], detail:'level'},
+    week:     {blurb:'This week\u2019s best. A new board starts every Monday (UTC).', period:function(){return weekKey(new Date());}, sort:['points'], detail:'mode'},
+    furthest: {blurb:'Who has fallen furthest through the twelve worlds.', period:function(){return CONFIG.allTime;}, sort:['level','points'], detail:'mode', lead:'level'}
+  };
+
+  function str(v){ return {value:v, type:'STRING'}; }
+  function query(board){
+    var filters = [{fieldName:'period', comparator:'EQUALS', fieldValue:str(board.period())}];
+    if (board.mode) filters.push({fieldName:'mode', comparator:'EQUALS', fieldValue:str(board.mode)});
+    return {
+      query: {recordType: CONFIG.recordType, filterBy: filters,
+              sortBy: board.sort.map(function(f){ return {fieldName:f, ascending:false}; })},
+      // Boards across modes can hold one player up to three times; ask for spare rows.
+      resultsLimit: board.mode ? CONFIG.rows : CONFIG.rows * 3,
+      desiredKeys: ['player','mode','points','level']
+    };
+  }
+  function fetchBoard(board){
+    if (demo) return Promise.resolve(demoRows(board));
+    var url = 'https://api.apple-cloudkit.com/database/1/' + encodeURIComponent(CONFIG.container) + '/' +
+              CONFIG.environment + '/public/records/query?ckAPIToken=' + encodeURIComponent(CONFIG.apiToken);
+    return fetch(url, {method:'POST', body: JSON.stringify(query(board))})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(data){
+        return (data.records || []).map(function(rec){
+          var f = rec.fields || {};
+          return {id: String(rec.recordName || '').split('.')[0],
+                  player: f.player ? String(f.player.value) : 'Player',
+                  mode: f.mode ? String(f.mode.value) : '',
+                  points: f.points ? Number(f.points.value) : 0,
+                  level: f.level ? Number(f.level.value) : 0};
+        });
+      });
+  }
+  // One row per player: their first (best) row in the board's order.
+  function onePerPlayer(rows){
+    var seen = {}, out = [];
+    rows.forEach(function(r){ if(!seen[r.id]){ seen[r.id] = true; out.push(r); } });
+    return out.slice(0, CONFIG.rows);
+  }
+  function levelText(level){ return 'Level ' + (level + 1) + ' \u00b7 ' + WORLDS[level % WORLDS.length]; }
+
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+  function state(title, body){ var d = el('div','state'); d.appendChild(el('b', null, title)); d.appendChild(document.createTextNode(body)); return d; }
+  var out = document.getElementById('out'), blurb = document.getElementById('blurb'), foot = document.getElementById('foot');
+  var current = 'overall', ticket = 0;
+
+  function render(board, rows){
+    out.textContent = '';
+    if (!rows.length) { out.appendChild(state('No scores here yet', 'Be the first: play Sky Ledges signed in to Game Center.')); return; }
+    var list = el('ol','rows');
+    rows.forEach(function(r, i){
+      var li = el('li');
+      li.appendChild(el('span','rank', String(i + 1)));
+      var who = el('div','who');
+      who.appendChild(el('b', null, r.player));  // textContent: nicknames are never treated as HTML
+      var bits = [];
+      if (board.detail === 'mode' && MODES[r.mode]) bits.push(MODES[r.mode]);
+      if (board.lead === 'level') bits.push(r.points.toLocaleString('en-AU') + ' points'); else bits.push(levelText(r.level));
+      who.appendChild(el('small', null, bits.join(' \u00b7 ')));
+      li.appendChild(who);
+      var pts = el('div','pts');
+      if (board.lead === 'level') { pts.textContent = 'Level ' + (r.level + 1); pts.appendChild(el('small', null, WORLDS[r.level % WORLDS.length])); }
+      else { pts.textContent = r.points.toLocaleString('en-AU'); pts.appendChild(el('small', null, 'points')); }
+      li.appendChild(pts);
+      list.appendChild(li);
+    });
+    out.appendChild(list);
+  }
+  function show(name, quiet){
+    current = name;
+    var board = BOARDS[name], mine = ++ticket;
+    document.querySelectorAll('.tabs button').forEach(function(b){ b.setAttribute('aria-selected', String(b.dataset.board === name)); });
+    blurb.textContent = board.blurb;
+    if (!demo && !CONFIG.apiToken) {
+      out.textContent = '';
+      out.appendChild(state('The scoreboard opens soon', 'It arrives with the next Sky Ledges update. Get the game now and be ready to claim the top spot.'));
+      foot.textContent = '';
+      return;
+    }
+    if (!quiet) { out.textContent = ''; out.appendChild(state('Loading\u2026', 'Fetching the latest scores.')); }
+    fetchBoard(board).then(function(rows){
+      if (mine !== ticket) return;
+      render(board, onePerPlayer(rows));
+      foot.textContent = (demo ? 'Sample data. ' : '') + 'Names are Game Center nicknames. Updated ' +
+        new Date().toLocaleTimeString('en-AU', {hour:'numeric', minute:'2-digit'}) + '.';
+    }).catch(function(){
+      if (mine !== ticket || quiet) return;
+      out.textContent = '';
+      out.appendChild(state('Couldn\u2019t load the scores', 'Check your connection and try again in a moment.'));
+    });
+  }
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.board); }); });
+  show(BOARDS[params.get('board')] ? params.get('board') : 'overall');
+  setInterval(function(){ if (!document.hidden) show(current, true); }, CONFIG.refreshSeconds * 1000);
+
+  // ?demo=1: invented rows, to see the layout before real scores exist.
+  function demoRows(board){
+    var names = ['LedgeLord','SidTheWombat','mossy_boots','NelFalls','PanicAtTheLedge','JazzHands','captain_reggie','CloudHopper','Merv3000','LongJohnDrop','gemgoblin','StanleyNoShoes'];
+    var rows = [];
+    names.forEach(function(n, i){
+      ['chill','thrill','panic'].forEach(function(m, j){
+        var points = Math.round((1500 - i * 97) * [1, .8, .45][j] * (0.6 + ((i * 7 + j * 3) % 5) / 10));
+        rows.push({id:'p' + i, player:n, mode:m, points:points, level:Math.floor(points / 110)});
+      });
+    });
+    if (board.mode) rows = rows.filter(function(r){ return r.mode === board.mode; });
+    if (board.period() !== CONFIG.allTime) rows = rows.filter(function(r, i){ return i % 3 !== 1; }).map(function(r){ return {id:r.id, player:r.player, mode:r.mode, points:Math.round(r.points * .55), level:Math.floor(r.points * .55 / 110)}; });
+    rows.sort(function(a, b){ return board.sort[0] === 'level' ? (b.level - a.level || b.points - a.points) : b.points - a.points; });
+    return rows;
+  }
+})();
+</script>
+</body>
+</html>

@@ -69,12 +69,14 @@
 <script>
 (function(){
   // The game copies each player's best to its public CloudKit database (WebScoreboard.swift in
-  // the game repo); this page reads it. The token is a read-only CloudKit API token: it is meant
-  // to be public. Until it is filled in, the page says the scoreboard is on its way.
+  // the game repo); this page reads it. The tokens are CloudKit API tokens for anonymous reads
+  // of the public database: they are meant to be public.
   var CONFIG = {
     container: 'iCloud.com.michaelskain.falling',
     environment: 'production',
-    apiToken: '',
+    // One token per CloudKit environment; both only work from apps.footle.com.au.
+    tokens: {production: '23966fe977c24a0fa0b04c66a8be749ff53a2eba7e5aaabc2bc11d38a80ad63c',
+             development: 'aa49d7b3d12697c7bd394a6482d5397630aa04875d9516b2ca0d76325b50a143'},
     recordType: 'Score',
     allTime: 'all',
     rows: 25,
@@ -86,6 +88,7 @@
   var params = new URLSearchParams(location.search);
   if (params.get('embed') === '1') document.body.classList.add('embed');
   if (params.get('env') === 'development') CONFIG.environment = 'development';
+  CONFIG.apiToken = CONFIG.tokens[CONFIG.environment] || '';
   var demo = params.get('demo') === '1';
 
   // ISO 8601 week in UTC, the same key the game writes ("2026-W52").

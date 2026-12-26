@@ -16,11 +16,13 @@
   <ul><li><a href="../sky-ledges/">Sky Ledges</a></li><li><a href="../rippin/" aria-current="page">Rippin</a></li><li><a href="../small-seeds-grow-great-trees/">Small Seeds</a></li></ul>
 </div></header>
 <main>
+<div class="embers" aria-hidden="true"></div>
 <section class="stage"><div class="wrap">
   <div>
     <img class="lockup" src="/assets/img/rippin/rippin-lockup.png" alt="Rippin" width="1039" height="338">
-    <h1>Learn the neck. Play it loud.</h1>
-    <p class="lede">Rippin is a guitar practice app for iPhone with a rock-and-roll heart: a vintage VU-meter tuner, stage lighting and gold-record achievements. Tuner, scales, chords and metronome are free.</p>
+    <p class="kicker">Like all good rock n roll, it's a bit sh#t!</p>
+    <h1>Play more. Suck less.</h1>
+    <p class="lede">Rippin is the guitar learning app that doesn't feel like homework: seven tools in one app to take you from first note to full shred. Tuner, scales, chords and metronome are free.</p>
     <div class="btns">
       <a class="btn solid" href="https://apps.apple.com/app/id6756806954">Get Rippin on the App Store</a>
       <a class="btn" href="https://rippin.com.au">rippin.com.au</a>
@@ -29,14 +31,15 @@
   <img class="sid" src="/assets/img/rippin/sid-playing.png" alt="Sid, a punk rock wombat, playing guitar" width="492" height="618">
 </div></section>
 <section><div class="wrap">
-  <h2>What's in the gig bag</h2>
+  <h2>Everything you need to shred</h2>
   <ul class="tools">
-    <li><b>Tuner</b>A vintage VU-meter tuner that listens through your microphone.</li>
-    <li><b>Notrix</b>A note trainer game for learning every note on the neck.</li>
-    <li><b>Scales</b>Scale shapes laid out on the fretboard.</li>
-    <li><b>Chords</b>Chord diagrams to look up and practise.</li>
-    <li><b>Metronome</b>Keep time while you practise.</li>
-    <li><b>Slashboard</b>A fretboard heatmap that shows which notes you know.</li>
+    <li><b>Tuner <i class="free">Free</i></b>Real-time pitch detection for acoustic and electric guitar, with tuning profiles including Drop D, DADGAD and Open G.</li>
+    <li><b>Scales <i class="free">Free</i></b>Pentatonic, modal, blues, exotic and symmetric scales in all 12 keys, with CAGED patterns and full fretboard diagrams.</li>
+    <li><b>Metronome <i class="free">Free</i></b>30 to 240 BPM with tap tempo, time signatures, accent patterns and click sounds. Runs in the background while you play.</li>
+    <li><b>Chord Library <i class="free">Free</i></b>Multiple voicings for every chord, with fretboard diagrams, finger positions, intervals and chord theory.</li>
+    <li><b>Notrix <i class="premium">Premium</i></b>A note recognition game that listens through your microphone. Master every fret on every string.</li>
+    <li><b>Notify <i class="premium">Premium</i></b>See the note, play it fast. A fretboard reaction game with timed rounds, streaks and score bonuses.</li>
+    <li><b>Slashboard <i class="premium">Premium</i></b>Your practice dashboard: streaks, accuracy, reaction time, session history and fretboard heatmaps.</li>
   </ul>
 </div></section>
 <div class="shots" tabindex="0" aria-label="Rippin screenshots, scroll sideways">
@@ -55,5 +58,19 @@
   <span class="motto">Die with memories, not dreams. Life is short, do cool sh*t.</span>
   <span>© 2026 Footle · Michael Kain, Australia <a href="mailto:michaelskain@gmail.com">Contact</a></span>
 </div></footer>
+<script>
+// Embers: glowing dots that drift up the page. Skipped for visitors who prefer less motion.
+(function(){
+  var box=document.querySelector('.embers');
+  if(!box||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for(var i=0;i<36;i++){
+    var e=document.createElement('span'), size=2+Math.random()*2.5, gold=Math.random()<.6;
+    e.className='ember';
+    e.style.cssText='left:'+(Math.random()*100)+'%;width:'+size+'px;height:'+size+'px;--c:'+(gold?'#ffd700':'#ff3b1f')+
+      ';--drift:'+((Math.random()*120-60)|0)+'px;animation-duration:'+(8+Math.random()*9)+'s;animation-delay:-'+(Math.random()*17)+'s';
+    box.appendChild(e);
+  }
+})();
+</script>
 </body>
 </html>

@@ -71,6 +71,14 @@ a{color:inherit}
 .rippin .stage{position:relative;overflow:hidden;padding:clamp(40px,7vw,90px) 0 clamp(30px,5vw,60px);background:radial-gradient(ellipse at 50% -10%,rgba(214,32,32,.45),transparent 60%),radial-gradient(ellipse at 85% 110%,rgba(240,180,40,.18),transparent 55%)}
 .rippin .stage .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,5vw,60px);align-items:center}
 @media (max-width:800px){.rippin .stage .wrap{grid-template-columns:1fr}.rippin .sid{max-width:300px;margin:0 auto}}
+.rippin main{position:relative}
+.rippin main>section,.rippin .shots{position:relative;z-index:1}
+.embers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ember{position:absolute;bottom:-12px;border-radius:50%;background:var(--c);box-shadow:0 0 6px 2px var(--c);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}80%{opacity:.6}100%{transform:translate(var(--drift),-105vh);opacity:0}}
+.rippin .kicker{font:400 clamp(1.1rem,2.6vw,1.6rem)/1.2 "Metal Mania",var(--marker);color:#f0b428;margin:0 0 .3em}
+.tools b i{font:600 .62rem var(--display);font-style:normal;letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.tools b i.free{color:#5fd08a}.tools b i.premium{color:#ff6a4d}
 .rippin .lockup{width:min(420px,80%);margin-bottom:18px}
 .rippin h1{font:400 clamp(2.4rem,6.5vw,4.6rem)/1 "Metal Mania",var(--marker);color:#e02222;-webkit-text-stroke:1.5px #f0b428;paint-order:stroke fill;margin:0 0 .25em;letter-spacing:.01em}
 .rippin h2{font:400 clamp(1.7rem,4vw,2.5rem)/1.1 "Metal Mania",var(--marker);color:#f0b428;margin:0 0 .5em}

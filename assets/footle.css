@@ -153,3 +153,28 @@ a{color:inherit}
 .chips li{font:600 .9rem var(--display);background:#e2eee9;border-radius:99px;padding:8px 16px}
 .psy .private{background:#e9f2ee}
 .psy .legal a:not(.btn){color:var(--pmid);font-weight:600}
+
+/* home: old-school rock n roll gig-poster theme (black, red, gold trim) */
+@font-face{font-family:"Rye";font-weight:400;font-display:swap;src:url(/assets/fonts/rye-latin-400-normal.woff2) format("woff2")}
+.rock{--rockfont:"Rye",Georgia,serif;--gold:#e9bd4e;--red:#b3141b;background:#0d0a0a;color:#f1e7d3}
+.rock .bar{background:#000;border-bottom:2px solid var(--gold)}
+.rock .bar .brand{font-family:var(--rockfont);font-size:1.6rem;color:var(--gold);letter-spacing:.02em}
+.rock .bar ul a:hover,.rock .bar ul a[aria-current]{border-color:var(--red)}
+.rock .splash{background:#a31218;border-bottom:6px double var(--gold);box-shadow:inset 0 0 160px rgba(0,0,0,.55)}
+.rock .splash::before,.rock .splash::after{display:none}
+.rock .pin{border-color:var(--gold);border-radius:10px;box-shadow:8px 8px 0 #000}
+.rock .tag{background:#000;color:var(--gold);border:1.5px solid var(--gold)}
+.rock .splash h1{font-family:var(--rockfont);font-size:clamp(2.3rem,5.6vw,4rem);line-height:1;text-shadow:3px 3px 0 #000}
+.rock .splash h1 .a{color:var(--gold)}.rock .splash h1 .b{color:#fff3da}
+.rock .splash p{color:#f1e3cd}
+.rock .made{padding-top:44px}
+.rock .made h2{font-family:var(--rockfont);color:var(--gold);font-size:clamp(2rem,5vw,3.1rem)}
+.rock .card{background:#0d0a0a;border:3px double var(--gold);border-radius:10px;box-shadow:6px 6px 0 var(--red);color:#f1e7d3}
+.rock .card:hover{box-shadow:9px 9px 0 var(--red)}
+.rock .card small{color:var(--gold)}
+.rock .card h3{font:400 1.45rem/1.1 var(--rockfont);color:var(--gold)}
+.rock .card p{color:#d9cdb8}
+.rock .card .go{color:#ff6a55}
+.rock .foot{background:#000;border-top:2px solid var(--gold)}
+.rock .foot .motto{font-family:var(--rockfont);color:var(--gold);font-size:1.3rem}
+.rock .foot a:hover{color:var(--gold)}

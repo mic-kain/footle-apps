@@ -11,9 +11,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body)
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.bar{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20}
+/* Footle logo bar: black, gold rule, gold Rye wordmark. Same on every studio page. */
+.bar{background:#000;color:#fff;border-bottom:2px solid #e9bd4e;position:sticky;top:0;z-index:20}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 1.5rem/1 var(--marker);color:#fff}
+.bar .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 1.6rem/1 "Rye",Georgia,serif;letter-spacing:.02em;color:#e9bd4e}
 .bar .brand img{width:40px;height:40px;border-radius:11px}
 .bar ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
 .bar ul a{text-decoration:none;font:600 .95rem var(--display);color:#fff;opacity:.85;padding:6px 0;border-bottom:3px solid transparent}

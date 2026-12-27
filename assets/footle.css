@@ -38,8 +38,8 @@ a{color:inherit}
 .psypin{left:0;top:0;width:46%;aspect-ratio:3/4;transform:rotate(-7deg);background:#f4f9f6}
 .psypin img{width:100%;height:100%;object-fit:cover}
 .psypin b{position:absolute;left:14px;top:10px;font:400 1.7rem/1 "DM Serif Display",Georgia,serif;color:#1c3c37}
-.seedpin{left:1%;bottom:0;width:29%;aspect-ratio:3/4;transform:rotate(5deg);z-index:1;background:linear-gradient(160deg,#bfe6ff,#e9f7c9 55%,#8fcf5a);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:9% 10px 0;text-align:center}
-.seedpin svg{width:52%}.seedpin b{color:#235c1c}
+.seedpin{left:1%;bottom:0;width:29%;aspect-ratio:3/4;transform:rotate(5deg);z-index:1;background:#2f6b1f}
+.seedpin img{width:100%;height:100%;object-fit:cover}
 .rippin-pin{right:0;top:0;width:50%;aspect-ratio:3/4;transform:rotate(6deg);background:radial-gradient(circle at 50% 35%,#5a1010,#0a0606 75%)}
 .rippin-pin img{position:absolute;left:8%;bottom:0;width:84%}
 .rippin-pin b{position:absolute;left:12px;top:10px;font-family:"Metal Mania",var(--marker);font-size:1.5rem;color:#f0b428}

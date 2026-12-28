@@ -47,11 +47,15 @@ a{color:inherit}
 .atlaspin b{position:absolute;left:12px;top:12px;font:800 1.15rem/1 var(--display);color:#e5ebef;letter-spacing:-.01em}
 .rippin-pin img{position:absolute;left:8%;bottom:0;width:84%}
 .rippin-pin b{position:absolute;left:12px;top:10px;font-family:"Metal Mania",var(--marker);font-size:1.5rem;color:#f0b428}
-.skypin{left:27%;right:0;bottom:2%;aspect-ratio:16/9;transform:rotate(-3deg);background:#120b1f}
+.skypin{left:22%;right:22%;bottom:5%;aspect-ratio:16/9;transform:rotate(-3deg);z-index:0;background:#120b1f}
+.pumppin{right:1%;bottom:0;width:29%;aspect-ratio:3/4;transform:rotate(-5deg);z-index:1;background:#d9d9db}
+.pumppin img{width:100%;height:100%;object-fit:cover}
+.pumppin b{position:absolute;left:8px;top:8px;font:800 1.05rem/1 var(--display);letter-spacing:-.01em;color:#ecb941;background:#000;border-radius:8px;padding:5px 8px}
 .skypin>img{width:100%;height:100%;object-fit:cover}
-.skypin span{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:10px;background:rgba(21,18,26,.82);color:#fff;border-radius:16px;padding:6px 14px 6px 6px}
-.skypin span img{width:44px;height:44px;border-radius:11px}
-@media (max-width:420px){.pin{border-width:4px;box-shadow:5px 5px 0 var(--ink)}.pin b{font-size:1rem}.rippin-pin b{font-size:1rem}.psypin b{font-size:1.1rem}.atlaspin b{font-size:.85rem;left:8px;top:9px}}
+.skypin span{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;display:flex;align-items:center;gap:8px;background:rgba(21,18,26,.82);color:#fff;border-radius:14px;padding:5px 12px 5px 5px}
+.skypin span img{width:36px;height:36px;border-radius:9px}
+.skypin span b{font-size:1.05rem;white-space:nowrap}
+@media (max-width:420px){.pin{border-width:4px;box-shadow:5px 5px 0 var(--ink)}.pin b{font-size:1rem}.rippin-pin b{font-size:1rem}.psypin b{font-size:1.1rem}.atlaspin b{font-size:.85rem;left:8px;top:9px}.pumppin b{font-size:.8rem;left:6px;top:6px;padding:4px 6px}.skypin span{bottom:5px;gap:5px;padding:3px 8px 3px 3px}.skypin span img{width:24px;height:24px;border-radius:6px}.skypin span b{font-size:.8rem}}
 .splash h1{font:400 clamp(2.4rem,6.2vw,4.4rem)/1.02 var(--marker);margin:0 0 .3em}
 .splash h1 span{display:block}
 .splash h1 .a{color:var(--pink)}.splash h1 .b{color:var(--teal)}
